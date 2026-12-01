@@ -48,7 +48,8 @@
 <link rel="stylesheet" href="/site.css">
 <style id="page-css">
 /* Homepage display elements (shared ones are in site.css) */
-.hero-name, .principle-numeral, .work-tag-row, .stat-block-num, .hero-cta, .contact-submit {
+.hero-name, .principle-numeral, .work-tag-row, .stat-block-num, .hero-cta, .contact-submit,
+.evidence-label, .evidence-num, .method-num, .ai-stat-num, .ai-tile-title {
   font-family: var(--font-display);
   text-transform: uppercase;
 }
@@ -68,12 +69,14 @@
   margin: 0 0 clamp(18px, 2.2vw, 28px);
 }
 .hero-name em { font-style: normal; display: block; }
-.hero-tagline { font-size: clamp(20px, 2vw, 24px); font-weight: 500; font-stretch: 88%; letter-spacing: -.01em; line-height: 1.3; margin: 0 0 28px; }
+.hero-tagline { font-size: clamp(20px, 2vw, 24px); font-weight: 500; font-stretch: 88%; letter-spacing: -.01em; line-height: 1.3; margin: 0 0 16px; }
+.hero-origin { color: var(--muted); max-width: 44ch; margin: 0 0 28px; }
 .hero-tagline strong { font-weight: 750; }
 .hero-ctas { display: flex; gap: 12px 24px; flex-wrap: wrap; align-items: center; }
-.hero-link { font-size: 16px; font-weight: 650; border-bottom: 1px solid var(--ink); padding-bottom: 1px; }
-.hero-link::after { content: "\00a0\2192"; content: "\00a0\2192" / ""; }
-.hero-link:hover { color: var(--accent-text); border-bottom-color: var(--accent-text); }
+/* Text link with a trailing arrow: hero, work cards, AI section */
+.hero-link, .text-link { font-size: 16px; font-weight: 650; border-bottom: 1px solid var(--ink); padding-bottom: 1px; }
+.hero-link::after, .text-link::after { content: "\00a0\2192"; content: "\00a0\2192" / ""; }
+.hero-link:hover, .text-link:hover { color: var(--accent-text); border-bottom-color: var(--accent-text); }
 .hero-cta, .contact-submit {
   display: inline-block; cursor: pointer; border: none;
   background: var(--ink); color: var(--bg);
@@ -98,16 +101,21 @@
 
 /* Section rhythm: two tempos, sections separated by a rule */
 .section, .companies { border-top: 1px solid var(--line); }
-.think, .work { padding: var(--space-open) 0; }
+.think, .work, .ai { padding: var(--space-open) 0; }
 .stats-band, .companies, .contact { padding: var(--space-tight) 0; }
-.think .section-label, .work .section-label { margin-bottom: clamp(28px, 4vw, 48px); }
+.think .section-label, .work .section-label, .ai .section-label { margin-bottom: clamp(28px, 4vw, 48px); }
 
-/* How I think: three principles at equal weight, each under a thin rule. No boxes. */
+/* How I lead: three principles at equal weight, each under a thin rule, each backed by a dark evidence box */
 .principles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px clamp(24px, 3.5vw, 48px); }
-.principle { padding-top: 18px; border-top: 1px solid var(--ink); }
-.principle-numeral { display: block; font-size: 24px; font-weight: 800; color: var(--accent-text); line-height: 1; margin: 0 0 14px; text-transform: none; }
+.principle { padding-top: 18px; border-top: 1px solid var(--ink); display: flex; flex-direction: column; gap: 16px; }
+.principle-numeral { display: block; font-size: 24px; font-weight: 800; color: var(--accent-text); line-height: 1; margin: 0 0 -2px; text-transform: none; }
 .principle-title { font-size: clamp(20px, 1.9vw, 24px); font-weight: 650; font-stretch: 88%; line-height: 1.18; letter-spacing: -.01em; margin: 0; text-wrap: balance; }
-.principle-body { color: var(--muted); margin: 12px 0 0; }
+.evidence { background: var(--ink); color: var(--bg); padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 8px; }
+.evidence p { margin: 0; }
+.evidence-label { font-size: 16px; font-weight: 800; letter-spacing: .06em; line-height: 1; color: var(--accent-on-ink); }
+.evidence-text { font-size: 15px; line-height: 1.45; }
+.evidence-num { font-size: 30px; font-weight: 800; line-height: 1.05; margin-top: 2px; }
+.evidence-num-label { font-family: var(--font-body); text-transform: none; font-size: 14px; font-weight: 400; color: var(--muted-on-ink); }
 @media (max-width: 860px) { .principles { grid-template-columns: minmax(0, 1fr); } }
 
 /* The work: Propel26 leads with its photo and result; the rest are ruled rows */
@@ -123,43 +131,84 @@
 .work-lead-photo { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 40%; }
 .work-lead .work-title { font-size: clamp(26px, 3vw, 40px); line-height: 1.06; }
 .work-lead .work-detail { margin-top: 18px; max-width: 56ch; }
+.work-lead .text-link { display: inline-block; margin-top: 22px; }
 .work-lead-photo-link { display: block; }
 .work-row { margin-top: clamp(36px, 5vw, 56px); }
 .work-row .work-card { display: grid; grid-template-columns: minmax(0, 11rem) minmax(0, 1fr) minmax(0, 1.5fr); gap: 8px clamp(20px, 3vw, 40px); padding: 22px 0; border-top: 1px solid var(--line); }
 .work-row .work-card:last-child { border-bottom: 1px solid var(--line); }
 .work-row .work-tag-row { margin: 0; }
 .work-row .work-title { font-size: 22px; line-height: 1.15; }
+/* Operating method: numbered lines, bold lead + grey follow-on */
+.method-list { list-style: none; margin: 0 0 20px; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+.method-list li { display: grid; grid-template-columns: 1.1em minmax(0, 1fr); gap: 12px; }
+.method-num { font-size: 22px; font-weight: 800; line-height: 1.15; color: var(--accent-text); }
+.method-lead { font-weight: 700; }
 @media (max-width: 840px) {
   .work-lead { grid-template-columns: minmax(0, 1fr); }
   .work-lead-photo-wrap, .work-lead-body { grid-column: 1; grid-row: auto; }
   .work-row .work-card { grid-template-columns: minmax(0, 1fr); }
 }
 
-/* Proven results and Where I've worked: compact, label in a left column */
-.stats-band .wrap, .companies .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr); gap: 24px clamp(24px, 4vw, 56px); align-items: start; }
-.stats-grid { display: flex; flex-direction: column; }
-.stat-block { display: grid; grid-template-columns: minmax(0, clamp(150px, 18vw, 230px)) minmax(0, 1fr); gap: clamp(16px, 3vw, 40px); align-items: baseline; padding: 14px 0; border-top: 1px solid var(--line); }
-.stat-block:last-child { border-bottom: 1px solid var(--line); }
-.stat-block-num { font-size: clamp(64px, 8vw, 104px); font-weight: 900; line-height: .85; font-variant-numeric: tabular-nums; }
-.stat-block:first-child .stat-block-num { color: var(--accent-text); }
-.stat-block-label { font-size: 18px; font-weight: 550; font-stretch: 90%; }
+/* AI, by design: thesis, stage bar with two stats, then a few live builds */
+.ai-head { display: flex; flex-wrap: wrap; gap: 16px clamp(28px, 5vw, 56px); align-items: flex-end; justify-content: space-between; margin-bottom: clamp(28px, 4vw, 48px); }
+.ai .ai-head .section-label { margin-bottom: 0; }
+.ai-thesis { font-size: clamp(20px, 1.9vw, 24px); font-weight: 650; font-stretch: 88%; line-height: 1.25; letter-spacing: -.01em; max-width: 26ch; margin: 0; text-wrap: balance; }
+.ai-coverage { display: flex; flex-wrap: wrap; gap: 28px clamp(32px, 5vw, 56px); align-items: flex-end; margin-bottom: clamp(36px, 5vw, 56px); }
+.stage-bar-wrap { flex: 1 1 440px; min-width: 0; }
+.stage-bar { display: grid; grid-template-columns: repeat(11, minmax(0, 1fr)); gap: 6px; margin-bottom: 10px; }
+.stage { height: 56px; background: var(--ink); }
+.stage.open { background: transparent; border: 2px dashed var(--muted); }
+.ai-caption { font-size: 14px; color: var(--muted); margin: 0; }
+.ai-stats { display: flex; gap: clamp(28px, 4vw, 48px); }
+.ai-stat-num { font-size: clamp(56px, 6vw, 72px); font-weight: 900; line-height: .9; margin: 0; font-variant-numeric: tabular-nums; }
+.ai-stat-num .of { font-size: .55em; color: var(--muted); }
+.ai-stat-num.accent { color: var(--accent-text); }
+.ai-stat-label { font-size: 14px; color: var(--muted); margin: 6px 0 0; max-width: 20ch; }
+.ai-builds-head { display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: baseline; justify-content: space-between; margin-bottom: 18px; }
+.ai-builds-head .work-tag-row { margin: 0; }
+.ai-tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+.ai-tile { border-top: 2px solid var(--ink); padding-top: 14px; }
+.ai-tile.human { border-top-color: var(--accent); }
+.ai-tile-title { font-size: 24px; font-weight: 800; line-height: 1; letter-spacing: .01em; margin: 0 0 8px; }
+.ai-tile.human .ai-tile-title { color: var(--accent-text); }
+.ai-tile-text { font-size: 15px; color: var(--muted); margin: 0; }
+@media (max-width: 960px) { .ai-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .ai-tiles { grid-template-columns: minmax(0, 1fr); } .stage { height: 40px; } .stage-bar { gap: 4px; } }
+
+/* Latest impact: dark band, four stats across */
+.stats-band { background: var(--ink); color: var(--bg); border-top-color: var(--ink); }
+.stats-band .section-label { margin-bottom: clamp(24px, 3.5vw, 40px); }
+.stats-band .slash { color: var(--accent-on-ink); }
+.stats-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px clamp(20px, 3vw, 36px); }
+.stat-block { display: flex; flex-direction: column; gap: 8px; }
+.stat-block-num { font-size: clamp(48px, 5vw, 64px); font-weight: 900; line-height: .95; font-variant-numeric: tabular-nums; }
+.stat-block:first-child .stat-block-num { color: var(--accent-on-ink); }
+.stat-block-num .unit { font-size: .5em; }
+.stat-block-label { font-size: 15px; line-height: 1.4; color: var(--bg); }
+.stats-note { font-size: 13px; color: var(--muted-on-ink); margin: clamp(24px, 3.5vw, 36px) 0 0; }
+@media (max-width: 900px) { .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 480px) { .stats-grid { grid-template-columns: minmax(0, 1fr); } }
+
+/* Companies along the way: compact, label in a left column */
+.companies .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr); gap: 24px clamp(24px, 4vw, 56px); align-items: start; }
 .companies-row { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px clamp(20px, 3vw, 36px); }
 .company-name { font-family: var(--font-display); text-transform: uppercase; font-size: clamp(22px, 2.4vw, 30px); font-weight: 800; letter-spacing: .02em; line-height: 1; color: var(--muted); }
 @media (max-width: 760px) {
-  .stats-band .wrap, .companies .wrap { grid-template-columns: minmax(0, 1fr); }
+  .companies .wrap { grid-template-columns: minmax(0, 1fr); }
   .companies-row { justify-content: flex-start; }
 }
 
 /* Contact */
-.contact .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto auto auto auto auto 1fr; column-gap: clamp(28px, 5vw, 72px); align-items: start; }
+.contact .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto auto auto auto auto auto 1fr; column-gap: clamp(28px, 5vw, 72px); align-items: start; }
 /* Invitation on the left, form beside it from the headline down */
 .contact .section-label { grid-column: 1 / -1; }
 .contact-headline { grid-column: 1; }
 .contact .section-label { margin-bottom: clamp(20px, 3vw, 32px); }
 .contact-headline { font-family: var(--font-display); text-transform: uppercase; font-size: clamp(52px, 6.4vw, 92px); font-weight: 900; line-height: .9; letter-spacing: -.005em; margin: 0 0 clamp(20px, 3vw, 32px); text-wrap: balance; }
 .contact-headline em { font-style: normal; color: var(--accent); }
-.contact-body { grid-column: 1; color: var(--muted); max-width: 46ch; margin: 0 0 20px; }
-.contact-form { grid-column: 2; grid-row: 2 / span 5; display: flex; flex-direction: column; gap: 16px; margin: 0; }
+.contact-body { grid-column: 1; color: var(--muted); max-width: 46ch; margin: 0 0 12px; }
+.contact-aside { grid-column: 1; color: var(--muted); max-width: 46ch; margin: 0 0 20px; }
+.contact-form { grid-column: 2; grid-row: 2 / span 6; display: flex; flex-direction: column; gap: 16px; margin: 0; }
 .contact-field { display: flex; flex-direction: column; gap: 6px; }
 .contact-field label { font-size: 14px; font-weight: 600; }
 .contact-field input, .contact-field textarea {
@@ -179,7 +228,7 @@
 .contact-email:hover { color: var(--accent-text); border-bottom-color: var(--accent-text); }
 @media (max-width: 760px) {
   .contact .wrap { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
-  .contact-headline, .contact-body, .contact-form, .contact-alt { grid-column: 1; grid-row: auto; }
+  .contact-headline, .contact-body, .contact-aside, .contact-form, .contact-alt { grid-column: 1; grid-row: auto; }
   .contact-form { margin-bottom: 24px; }
 }
 </style>
@@ -212,6 +261,7 @@
       <p class="hero-eyebrow">Global Director of Implementation & Onboarding at <a href="https://www.zappi.io/web/" target="_blank" rel="noopener">Zappi</a></p>
       <h1 class="hero-name">Merlin <em>Komenda</em></h1>
       <p class="hero-tagline">Rigorous by design. <strong>Joyful by default.</strong></p>
+      <p class="hero-origin">I started in tech in support, I've never stopped designing for the person on the other side of it.</p>
       <div class="hero-ctas">
         <a href="#work" class="hero-cta primary">See the work</a>
         <a href="https://calendar.app.google/qd66qHTzCbsaNUEa7" target="_blank" rel="noopener" class="hero-link">Book 15 minutes</a>
@@ -225,25 +275,36 @@
 
 <section class="section think" id="thinking">
   <div class="wrap">
-    <p class="section-label"><span class="slash" aria-hidden="true">/</span> How I think</p>
+    <p class="section-label"><span class="slash" aria-hidden="true">/</span> How I lead</p>
 
     <div class="principles">
       <div class="principle">
         <span class="principle-numeral">i.</span>
         <p class="principle-title">Teams commit to outcomes when they understand what those outcomes will actually mean for them.</p>
-        <p class="principle-body">Before any work starts, I make sure everyone in the room understands not just where we're going, but what it's going to ask of them. That's what turns agreement into commitment.</p>
+        <div class="evidence">
+          <p class="evidence-label">Where it showed up</p>
+          <p class="evidence-text">Moved the implementation request from deal-close to commit-to-buy. Sales and CS had to own that, not just agree to it.</p>
+          <p class="evidence-num">94% <span class="evidence-num-label">assigned on time, and still holding</span></p>
+        </div>
       </div>
 
       <div class="principle">
         <span class="principle-numeral">ii.</span>
         <p class="principle-title">Teams that fixate on what they can't control burn out. It also stops them from moving what they can.</p>
-        <p class="principle-body">Stuck usually isn't stuck. It's misplaced focus. I help the team find what's actually in reach, and that gets people moving again.</p>
+        <div class="evidence">
+          <p class="evidence-label">Where it showed up</p>
+          <p class="evidence-text">We couldn't control how much time customers had. We could control what was ready when they showed up. So we built setups ahead and led with recommendations.</p>
+          <p class="evidence-num">72 → 86% <span class="evidence-num-label">of customers already putting their research budget into the platform before we hand off</span></p>
+        </div>
       </div>
 
       <div class="principle">
         <span class="principle-numeral">iii.</span>
         <p class="principle-title">Hard problems don't go away when you minimize them. They become manageable when you give them room to be hard.</p>
-        <p class="principle-body">Some of my best work has been on problems we haven't finished solving yet. Keeping a team honest, engaged, and willing to try again. That fuels learning, progress, and innovation.</p>
+        <div class="evidence">
+          <p class="evidence-label">Still working on it</p>
+          <p class="evidence-text">I've pushed to make live trainings async more than once. Customers keep pulling us back into the room, because the value is the presence, not the information. So we make live cheaper instead of cutting it.</p>
+        </div>
       </div>
     </div>
   </div>
@@ -259,11 +320,11 @@
             <span class="work-tag">Propel26 talk · Implementation</span>
             <span class="work-date">· 2025–26</span>
           </div>
-          <h3 class="work-title"><a href="/propel26/">If you were building your function today, would you keep it the same?</a></h3>
-          <p class="work-detail">We stopped building the process around our internal rhythm and started building it around the customer's. Shifted from "customer builds, team reviews" to "team recommends, customer validates." We led with our expertise and adoption followed.</p>
+          <h3 class="work-title">If you were building your function today, would you keep it the same?</h3>
+          <a href="/propel26/" class="text-link">Read the talk</a>
         </div>
         <div class="work-lead-photo-wrap">
-          <!-- The title link is the accessible one; the photo is a second, larger click target for the same page. -->
+          <!-- The "Read the talk" link is the accessible one; the photo is a second, larger click target for the same page. -->
           <a href="/propel26/" class="work-lead-photo-link" tabindex="-1" aria-hidden="true"><img
             src="/propel26-stage-1600.jpg"
             srcset="/propel26-stage-800.jpg 800w, /propel26-stage-1600.jpg 1600w"
@@ -276,20 +337,74 @@
       <div class="work-row">
         <div class="work-card">
           <div class="work-tag-row">
-            <span class="work-tag">AI Systems</span>
+            <span class="work-tag">Operating method</span>
             <span class="work-date">· 2026</span>
           </div>
-          <h3 class="work-title"><a href="/how-i-work/#work">Phase-mapped AI integration</a></h3>
-          <p class="work-detail">Eight of eleven implementation stages now have active automation tooling in production. New capabilities are added against a defined methodology instead of one-off fixes.</p>
-        </div>
-        <div class="work-card">
-          <div class="work-tag-row">
-            <span class="work-tag">Enterprise</span>
-            <span class="work-date">Ongoing</span>
+          <h3 class="work-title">What to own, and when</h3>
+          <div>
+            <ol class="method-list">
+              <li><span class="method-num" aria-hidden="true">1</span><span><span class="method-lead">Set the bar before the build.</span> <span class="work-detail">What has to be true for this to be worth doing? Anything that doesn't get us past it gets cut.</span></span></li>
+              <li><span class="method-num" aria-hidden="true">2</span><span><span class="method-lead">Own it where judgment is scarce.</span> <span class="work-detail">If nobody owns it and we hold the context, it's ours. Even before anyone asks.</span></span></li>
+              <li><span class="method-num" aria-hidden="true">3</span><span><span class="method-lead">Own the diagnosis, not the decision.</span> <span class="work-detail">We show the customer what we see and recommend. They partner with us to finalize.</span></span></li>
+              <li><span class="method-num" aria-hidden="true">4</span><span><span class="method-lead">Let go once the judgment is out of it.</span> <span class="work-detail">When it runs without us, it becomes a workflow or goes self-serve.</span></span></li>
+            </ol>
+            <a href="/how-i-work/" class="text-link">How I decide</a>
           </div>
-          <h3 class="work-title"><a href="/experience/">Enterprise implementation at scale</a></h3>
-          <p class="work-detail">Mid-market to Fortune 500: 60+ clients a year, repeatable outcomes, NPS above 75. We stay focused on core outcomes - delivering value, scaling adoption immediately, and pushing customer confidence in our platform.</p>
         </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section ai" id="ai">
+  <div class="wrap">
+    <div class="ai-head">
+      <p class="section-label"><span class="slash" aria-hidden="true">/</span> AI, by design</p>
+      <p class="ai-thesis">AI doesn't make you better. It makes you more. So design comes first.</p>
+    </div>
+
+    <div class="ai-coverage">
+      <div class="stage-bar-wrap">
+        <div class="stage-bar" role="img" aria-label="8 of 11 implementation stages have AI tooling in production">
+          <span class="stage"></span><span class="stage"></span><span class="stage"></span><span class="stage"></span>
+          <span class="stage"></span><span class="stage"></span><span class="stage"></span><span class="stage"></span>
+          <span class="stage open"></span><span class="stage open"></span><span class="stage open"></span>
+        </div>
+        <p class="ai-caption">Implementation stages with AI tooling in production</p>
+      </div>
+      <div class="ai-stats">
+        <div>
+          <p class="ai-stat-num">8<span class="of">/11</span></p>
+          <p class="ai-stat-label">stages live</p>
+        </div>
+        <div>
+          <p class="ai-stat-num accent">27%</p>
+          <p class="ai-stat-label">less hands-on time per implementation</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="ai-builds-head">
+      <p class="work-tag-row">A few of 16 live builds</p>
+      <a href="/how-i-work/#work" class="text-link">See them all</a>
+    </div>
+    <div class="ai-tiles">
+      <div class="ai-tile">
+        <h3 class="ai-tile-title">Reconciliation before kickoff</h3>
+        <p class="ai-tile-text">Four sources, one account. Gaps caught before the call, not on it.</p>
+      </div>
+      <div class="ai-tile">
+        <h3 class="ai-tile-title">Agent setup</h3>
+        <!-- OPEN (SITE-BRIEF v2, Open item 1): hours before → after goes here once one figure is chosen. See facts.json metrics.agentSetupTime. -->
+        <p class="ai-tile-text">Customer docs into agent-ready inputs.</p>
+      </div>
+      <div class="ai-tile">
+        <h3 class="ai-tile-title">Platform audit</h3>
+        <p class="ai-tile-text">Analysis nobody owned. Bespoke once, now an automatic workflow.</p>
+      </div>
+      <div class="ai-tile human">
+        <h3 class="ai-tile-title">Human only</h3>
+        <p class="ai-tile-text">Live training. Validating decisions. Being there when it counts.</p>
       </div>
     </div>
   </div>
@@ -297,31 +412,32 @@
 
 <section class="section stats-band">
   <div class="wrap">
-    <p class="section-label"><span class="slash" aria-hidden="true">/</span> Proven results</p>
+    <p class="section-label"><span class="slash" aria-hidden="true">/</span> Latest impact</p>
     <div class="stats-grid">
       <div class="stat-block">
-        <span class="stat-block-num">~38%</span>
-        <span class="stat-block-label">Shorter time to live</span>
+        <span class="stat-block-num">+35% <span class="unit">YoY</span></span>
+        <span class="stat-block-label">Growth in revenue launched during implementation</span>
       </div>
       <div class="stat-block">
-        <span class="stat-block-num">50%</span>
-        <span class="stat-block-label">Faster time to first customer value</span>
+        <span class="stat-block-num">$1M+</span>
+        <span class="stat-block-label">Revenue launched during implementation in 2026</span>
       </div>
       <div class="stat-block">
-        <span class="stat-block-num">75+</span>
-        <span class="stat-block-label">NPS across enterprise relationships</span>
+        <span class="stat-block-num">+62%</span>
+        <span class="stat-block-label">Revenue per implementation, $13.7K → $22.2K</span>
       </div>
       <div class="stat-block">
-        <span class="stat-block-num">60+</span>
-        <span class="stat-block-label">Implementations delivered annually</span>
+        <span class="stat-block-num">29 → 39%</span>
+        <span class="stat-block-label">Customers spending more in the 90 days after implementation</span>
       </div>
     </div>
+    <p class="stats-note">60+ implementations a year, mid-market to Fortune 500. Figures from 109 implementations, 2025 vs 2026 completions.</p>
   </div>
 </section>
 
 <section class="companies">
   <div class="wrap">
-    <p class="section-label"><span class="slash" aria-hidden="true">/</span> Where I've worked</p>
+    <p class="section-label"><span class="slash" aria-hidden="true">/</span> Companies along the way</p>
     <div class="companies-row">
       <span class="company-name">Zappi</span>
       <span class="company-name">Bonterra</span>
@@ -335,7 +451,8 @@
   <div class="wrap">
     <p class="section-label"><span class="slash" aria-hidden="true">/</span> Connect</p>
     <h2 class="contact-headline">Let's do hard work <em>together.</em></h2>
-    <p class="contact-body">I want to hear from you. Genuinely. If something here sparked a thought, a question, or just a reaction, send me a note.</p>
+    <p class="contact-body">I'd love to hear from you. A thought, a question, a reaction.</p>
+    <p class="contact-aside">Catch me walking the dogs, camping with the family or planning a new DIY home project.</p>
 
     <form class="contact-form" id="contactForm">
       <input type="hidden" name="access_key" value="f7e66e4b-ba48-47ac-962e-5dd8c72ca9c5">

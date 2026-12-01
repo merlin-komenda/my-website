@@ -18,18 +18,19 @@
 
   "metrics": {
     "implementationTimeReduction": {
-      "value": "~38%",
+      "value": "~38%", "status": "retired-2026-12-01", "statusNote": "Removed from the homepage per SITE-BRIEF v2 (30 Nov 2026): no current source; current data shows median length 41 to 48 days. Still published on other surfaces until they are aligned; do not add to new copy.",
       "detail": "73 days to 45, kickoff to fully live. Elapsed calendar time.",
       "requiresQualifier": true
     },
     "operationalEffortEliminated": {
       "value": "35%",
+      "matchContext": ["effort"],
       "detail": "Internal effort per implementation.",
       "note": "Distinct from implementation time reduction — effort, not elapsed time. Do not merge or reconcile these two.",
       "requiresQualifier": false
     },
     "timeToFirstValue": {
-      "value": "30 days to 15",
+      "value": "30 days to 15", "status": "retired-2026-12-01", "statusNote": "Removed from the homepage per SITE-BRIEF v2 (30 Nov 2026): no baseline on record. Still published on other surfaces until they are aligned; do not add to new copy.",
       "detail": "~50%",
       "requiresQualifier": false
     },
@@ -43,25 +44,80 @@
       "qualifierChar": "+"
     },
     "nps": {
-      "value": "75+",
+      "value": "75+", "status": "retired-2026-12-01", "statusNote": "Removed from the homepage per SITE-BRIEF v2 (30 Nov 2026): dropped in Merlin's own evidence review. Still published on other surfaces until they are aligned; do not add to new copy.",
       "requiresQualifier": true,
       "qualifierChar": "+"
     },
     "adoptionSpeed": {
-      "value": "~40% faster",
+      "value": "~40% faster", "status": "retired-2026-12-01", "statusNote": "Removed from the homepage per SITE-BRIEF v2 (30 Nov 2026): no current source. Still published on other surfaces until they are aligned; do not add to new copy.",
       "requiresQualifier": true
     },
     "onboardingGeneratedRevenue": {
-      "value": "~10% increase",
+      "value": "~10% increase", "status": "retired-2026-12-01", "statusNote": "Removed from the homepage per SITE-BRIEF v2 (30 Nov 2026): no current source. Still published on other surfaces until they are aligned; do not add to new copy.",
       "requiresQualifier": true
     },
     "agentSetupTime": {
       "value": "~20 hours to 8-10 hours",
+      "status": "open",
+      "statusNote": "SITE-BRIEF v2 Open item 1: conflicting figures (this value; coaching notes say 18 to 14 hours, or ~1.5 hours fixed). Not on the homepage until one figure is chosen and sourced.",
       "requiresQualifier": true
     },
     "enterpriseAiRollout": {
       "value": "60 people, 7 product verticals",
       "note": "Published in the how-i-work impact log and in context.js. Has no case study — see CONTENT-FACTS.md Open Items.",
+      "requiresQualifier": false
+    },
+    "revenueLaunchedGrowthYoY": {
+      "value": "+35% YoY",
+      "matchContext": ["revenue launched"],
+      "detail": "Growth in revenue launched during implementation, 2025 vs 2026 completions.",
+      "source": "Implementation impact 2026 dashboard, 30 Nov 2026 refresh",
+      "note": "Excludes the two largest accounts each year (keep off the page). Replaces +41% from the 13 Nov 2026 snapshot, so all dashboard figures share the 30 Nov refresh (Merlin, 1 Dec 2026). The brief described the refresh as 'closer to +35%'; confirm the exact reading at next review.",
+      "requiresQualifier": false
+    },
+    "revenueLaunched2026": {
+      "value": "$1M+",
+      "detail": "Revenue launched during implementation in 2026 ($1.09M).",
+      "source": "Implementation impact 2026 dashboard, 30 Nov 2026 refresh",
+      "note": "Excludes the two largest accounts (keep off the page).",
+      "requiresQualifier": true,
+      "qualifierChar": "+"
+    },
+    "revenuePerImplementation": {
+      "value": "+62%",
+      "matchContext": ["revenue per implementation"],
+      "detail": "Revenue per implementation, $13.7K to $22.2K, 2025 vs 2026 completions.",
+      "source": "Implementation impact 2026 dashboard, 30 Nov 2026 refresh",
+      "note": "Excludes the two largest accounts (keep off the page).",
+      "requiresQualifier": false
+    },
+    "spendingMoreWithin90Days": {
+      "value": "29% to 39%",
+      "matchContext": ["90 days"],
+      "detail": "Customers spending more in the 90 days after implementation. 2025: 16/56. 2026: 13/33.",
+      "source": "Implementation impact 2026 dashboard, top-up register, 30 Nov 2026 refresh",
+      "note": "2026 sample is still maturing.",
+      "requiresQualifier": false
+    },
+    "researchBudgetBeforeHandoff": {
+      "value": "72% to 86%",
+      "matchContext": ["research budget"],
+      "detail": "Customers already putting their research budget into the platform (surveys launched during implementation) before handoff.",
+      "source": "Decision Log, 13 Nov 2026, 109-implementation analysis",
+      "requiresQualifier": false
+    },
+    "assignedOnTime": {
+      "value": "94%",
+      "matchContext": ["assigned on time"],
+      "detail": "Implementations assigned on time after moving the implementation request from deal-close to commit-to-buy.",
+      "source": "Merlin's own reporting",
+      "note": "Still holding as of Nov 2026.",
+      "requiresQualifier": false
+    },
+    "impactSampleSize": {
+      "value": "109 implementations",
+      "detail": "Sample behind the Latest impact figures, 2025 vs 2026 completions.",
+      "source": "Implementation impact 2026 dashboard; Decision Log 13 Nov 2026",
       "requiresQualifier": false
     }
   },
@@ -72,6 +128,18 @@
     "stagesWithActiveTooling": { "value": 8 },
     "stagesHumanByDesign": { "value": 1, "detail": "Stage 4, kickoff call" },
     "stagesOpen": { "value": 2, "detail": "Stage 9 Analysis Training, Stage 10 CSM handoff" },
+    "handsOnTimeReduction": {
+      "value": "27%",
+      "matchContext": ["hands-on time"],
+      "detail": "Less hands-on time per implementation: 615 to 450 manual minutes.",
+      "source": "PS Automation OS Steps database",
+      "note": "A 12th step (Platform configuration) has no minutes recorded yet."
+    },
+    "liveBuilds": {
+      "value": 16,
+      "source": "PS Automation OS Automation Registry, Status = Live",
+      "note": "Includes 2 builds owned by teammates. Broader than liveAutomations (the 7 itemized tools below); do not merge the two counts. /how-i-work/#work still lists 4-5 (SITE-BRIEF v2 Open item 2)."
+    },
     "tools": {
       "note": "The seven live automations named in liveAutomations. No stage numbers — facts.json carries no tool-to-stage mapping, and inventing one would be a new unsupported claim. Name + description travel together here so the count and the itemized list on the site can't diverge.",
       "value": [

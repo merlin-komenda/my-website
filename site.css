@@ -9,6 +9,9 @@
   --accent: #C2571A;
   --accent-text: #93400C;
   --error: #A3322B;
+  /* On dark (ink) surfaces only: --accent is too dark there for small text */
+  --accent-on-ink: #F08A4B;
+  --muted-on-ink: #C9CCD1;
   --max: 1180px;
   --pad: clamp(18px, 4.5vw, 56px);
   --font-display: 'Big Shoulders Display', 'Arial Narrow', Impact, sans-serif;
