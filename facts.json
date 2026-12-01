@@ -67,10 +67,10 @@
       "requiresQualifier": false
     },
     "revenueLaunchedGrowthYoY": {
-      "value": "+41% YoY",
+      "value": "+35% YoY",
       "detail": "Growth in revenue launched during implementation, 2025 vs 2026 completions.",
-      "source": "Implementation impact 2026 dashboard, 13 Nov 2026 snapshot",
-      "note": "Excludes the two largest accounts each year (keep off the page). The 30 Nov 2026 refresh reads closer to +35%; Merlin chose to publish +41% (SITE-BRIEF v2). Every other dashboard figure here uses the 30 Nov refresh.",
+      "source": "Implementation impact 2026 dashboard, 30 Nov 2026 refresh",
+      "note": "Excludes the two largest accounts each year (keep off the page). Replaces +41% from the 13 Nov 2026 snapshot, so all dashboard figures share the 30 Nov refresh (Merlin, 1 Dec 2026). The brief described the refresh as 'closer to +35%'; confirm the exact reading at next review.",
       "requiresQualifier": false
     },
     "revenueLaunched2026": {
