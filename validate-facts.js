@@ -274,7 +274,7 @@ function collectFactLeaves() {
     leaves.push({ path: `identity.${key}`, value: String(val.value) });
   }
   for (const [key, val] of Object.entries(facts.metrics)) {
-    leaves.push({ path: `metrics.${key}`, value: String(val.value) });
+    leaves.push({ path: `metrics.${key}`, value: String(val.value), matchContext: val.matchContext });
   }
   for (const [key, val] of Object.entries(facts.automationCoverage)) {
     if (key === 'tools') {
@@ -283,7 +283,7 @@ function collectFactLeaves() {
       }
       continue;
     }
-    leaves.push({ path: `automationCoverage.${key}`, value: String(val.value) });
+    leaves.push({ path: `automationCoverage.${key}`, value: String(val.value), matchContext: val.matchContext });
   }
   return leaves;
 }
@@ -294,20 +294,36 @@ function collectFactLeaves() {
 // product verticals" vs. "7 product verticals... 60-person"). For numeric
 // facts, require every distinct number in the value to appear somewhere in
 // scanned copy as its own token, rather than the whole string verbatim.
-function isFactUsed(value, normalizedLowerText) {
+//
+// A bare number can still collide: "35% effort eliminated" counts as used
+// if any unrelated "+35%" is on the page. A fact can list `matchContext`
+// keywords in facts.json; then each number only counts where one of those
+// keywords sits within MATCH_CONTEXT_WINDOW characters of it.
+const MATCH_CONTEXT_WINDOW = 200;
+
+function isFactUsed(value, normalizedLowerText, matchContext) {
   const normValue = normalizeDashes(value).toLowerCase();
   const numbers = normValue.match(/\d+(?:\.\d+)?/g);
 
   if (!numbers) {
     return normalizedLowerText.includes(normValue);
   }
-  return numbers.every((n) => new RegExp(`\\b${n}\\b`).test(normalizedLowerText));
+  const keywords = (matchContext || []).map((k) => k.toLowerCase());
+  return numbers.every((n) => {
+    const re = new RegExp(`\\b${escapeRegExp(n)}\\b`, 'g');
+    if (!keywords.length) return re.test(normalizedLowerText);
+    let m;
+    while ((m = re.exec(normalizedLowerText))) {
+      if (windowHasKeyword(normalizedLowerText, m.index, m[0].length, MATCH_CONTEXT_WINDOW, keywords)) return true;
+    }
+    return false;
+  });
 }
 
 function checkUnusedFacts(allText) {
   const normalized = normalizeDashes(allText).toLowerCase();
   for (const leaf of collectFactLeaves()) {
-    if (!isFactUsed(leaf.value, normalized)) {
+    if (!isFactUsed(leaf.value, normalized, leaf.matchContext)) {
       warnings.push(`fact "${leaf.path}" (value: "${leaf.value}") not found in any scanned surface — genuinely unused, or needs a copy update`);
     }
   }

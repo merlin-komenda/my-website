@@ -24,6 +24,7 @@
     },
     "operationalEffortEliminated": {
       "value": "35%",
+      "matchContext": ["effort"],
       "detail": "Internal effort per implementation.",
       "note": "Distinct from implementation time reduction — effort, not elapsed time. Do not merge or reconcile these two.",
       "requiresQualifier": false
@@ -68,6 +69,7 @@
     },
     "revenueLaunchedGrowthYoY": {
       "value": "+35% YoY",
+      "matchContext": ["revenue launched"],
       "detail": "Growth in revenue launched during implementation, 2025 vs 2026 completions.",
       "source": "Implementation impact 2026 dashboard, 30 Nov 2026 refresh",
       "note": "Excludes the two largest accounts each year (keep off the page). Replaces +41% from the 13 Nov 2026 snapshot, so all dashboard figures share the 30 Nov refresh (Merlin, 1 Dec 2026). The brief described the refresh as 'closer to +35%'; confirm the exact reading at next review.",
@@ -83,6 +85,7 @@
     },
     "revenuePerImplementation": {
       "value": "+62%",
+      "matchContext": ["revenue per implementation"],
       "detail": "Revenue per implementation, $13.7K to $22.2K, 2025 vs 2026 completions.",
       "source": "Implementation impact 2026 dashboard, 30 Nov 2026 refresh",
       "note": "Excludes the two largest accounts (keep off the page).",
@@ -90,6 +93,7 @@
     },
     "spendingMoreWithin90Days": {
       "value": "29% to 39%",
+      "matchContext": ["90 days"],
       "detail": "Customers spending more in the 90 days after implementation. 2025: 16/56. 2026: 13/33.",
       "source": "Implementation impact 2026 dashboard, top-up register, 30 Nov 2026 refresh",
       "note": "2026 sample is still maturing.",
@@ -97,12 +101,14 @@
     },
     "researchBudgetBeforeHandoff": {
       "value": "72% to 86%",
+      "matchContext": ["research budget"],
       "detail": "Customers already putting their research budget into the platform (surveys launched during implementation) before handoff.",
       "source": "Decision Log, 13 Nov 2026, 109-implementation analysis",
       "requiresQualifier": false
     },
     "assignedOnTime": {
       "value": "94%",
+      "matchContext": ["assigned on time"],
       "detail": "Implementations assigned on time after moving the implementation request from deal-close to commit-to-buy.",
       "source": "Merlin's own reporting",
       "note": "Still holding as of Nov 2026.",
@@ -124,6 +130,7 @@
     "stagesOpen": { "value": 2, "detail": "Stage 9 Analysis Training, Stage 10 CSM handoff" },
     "handsOnTimeReduction": {
       "value": "27%",
+      "matchContext": ["hands-on time"],
       "detail": "Less hands-on time per implementation: 615 to 450 manual minutes.",
       "source": "PS Automation OS Steps database",
       "note": "A 12th step (Platform configuration) has no minutes recorded yet."
