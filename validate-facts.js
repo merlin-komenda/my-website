@@ -190,12 +190,12 @@ function checkMetricQualifiers(file, text) {
       }
     }
   }
-  // agent setup time — ~20 hours to 8-10 hours
+  // agent setup time — ~20 hours to 2-4 hours
   {
     const re = /(?<!~)\b20\s*hours?\b/gi;
     let m;
     while ((m = re.exec(text))) {
-      if (windowHasKeyword(text, m.index, m[0].length, 80, ['8-10', '8–10', '8 to 10'])) {
+      if (windowHasKeyword(text, m.index, m[0].length, 80, ['2-4', '2–4', '2 to 4'])) {
         report(file, m.index, text, `"${m[0]}" missing required "~" qualifier — facts.json: agentSetupTime is "${facts.metrics.agentSetupTime.value}"`);
       }
     }
