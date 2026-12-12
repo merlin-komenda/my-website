@@ -89,7 +89,7 @@ The talk resources are available at merlin-komenda.com/propel26/ — two practic
 The website is at merlin-komenda.com. Key pages:
 - Homepage: merlin-komenda.com
 - Experience: merlin-komenda.com/experience/
-- How I work: merlin-komenda.com/how-i-work/ (covers his six principles, thinking on AI, six case studies, and an impact log)
+- How I work: merlin-komenda.com/how-i-work/ (covers five principles, his thinking on AI, and six pieces of work)
 - Propel26 talk resources: merlin-komenda.com/propel26/
 
 == WORKING STYLE ==
