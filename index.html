@@ -176,16 +176,16 @@
 @media (max-width: 560px) { .ai-tiles { grid-template-columns: minmax(0, 1fr); } .stage { height: 40px; } .stage-bar { gap: 4px; } }
 
 /* Latest impact: dark band, four stats across */
-.stats-band { background: var(--ink); color: var(--bg); border-top-color: var(--ink); }
-.stats-band .section-label { margin-bottom: clamp(24px, 3.5vw, 40px); }
+.stats-band { background: var(--ink); color: var(--bg); border-top-color: var(--ink); padding: clamp(28px, 3.2vw, 44px) 0; }
+.stats-band .section-label { margin-bottom: clamp(18px, 2.4vw, 28px); }
 .stats-band .slash { color: var(--accent-on-ink); }
 .stats-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px clamp(20px, 3vw, 36px); }
 .stat-block { display: flex; flex-direction: column; gap: 8px; }
-.stat-block-num { font-size: clamp(48px, 5vw, 64px); font-weight: 900; line-height: .95; font-variant-numeric: tabular-nums; }
+.stat-block-num { font-size: clamp(44px, 4.2vw, 56px); font-weight: 900; line-height: .95; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .stat-block:first-child .stat-block-num { color: var(--accent-on-ink); }
 .stat-block-num .unit { font-size: .5em; }
 .stat-block-label { font-size: 15px; line-height: 1.4; color: var(--bg); }
-.stats-note { font-size: 13px; color: var(--muted-on-ink); margin: clamp(24px, 3.5vw, 36px) 0 0; }
+.stats-note { font-size: 13px; color: var(--muted-on-ink); margin: clamp(18px, 2.4vw, 26px) 0 0; }
 @media (max-width: 900px) { .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 480px) { .stats-grid { grid-template-columns: minmax(0, 1fr); } }
 
@@ -270,6 +270,31 @@
     <div class="hero-photo-wrap">
       <img src="/headshot-1400.jpg" srcset="/headshot-800.jpg 800w, /headshot-1400.jpg 1400w" sizes="(max-width: 820px) 100vw, 42vw" alt="Merlin Komenda" class="hero-photo" width="1400" height="1400">
     </div>
+  </div>
+</section>
+
+<section class="section stats-band">
+  <div class="wrap">
+    <p class="section-label"><span class="slash" aria-hidden="true">/</span> Latest impact</p>
+    <div class="stats-grid">
+      <div class="stat-block">
+        <span class="stat-block-num">+35% <span class="unit">YoY</span></span>
+        <span class="stat-block-label">Growth in revenue launched during implementation</span>
+      </div>
+      <div class="stat-block">
+        <span class="stat-block-num">$1M+</span>
+        <span class="stat-block-label">Revenue launched during implementation in 2026</span>
+      </div>
+      <div class="stat-block">
+        <span class="stat-block-num">+62%</span>
+        <span class="stat-block-label">Revenue per implementation, $13.7K → $22.2K</span>
+      </div>
+      <div class="stat-block">
+        <span class="stat-block-num">29 → 39%</span>
+        <span class="stat-block-label">Customers spending more in the 90 days after implementation</span>
+      </div>
+    </div>
+    <p class="stats-note">60+ implementations a year, mid-market to Fortune 500. Figures compare 2025 and 2026 completions.</p>
   </div>
 </section>
 
@@ -407,31 +432,6 @@
         <p class="ai-tile-text">Live training. Validating decisions. Being there when it counts.</p>
       </div>
     </div>
-  </div>
-</section>
-
-<section class="section stats-band">
-  <div class="wrap">
-    <p class="section-label"><span class="slash" aria-hidden="true">/</span> Latest impact</p>
-    <div class="stats-grid">
-      <div class="stat-block">
-        <span class="stat-block-num">+35% <span class="unit">YoY</span></span>
-        <span class="stat-block-label">Growth in revenue launched during implementation</span>
-      </div>
-      <div class="stat-block">
-        <span class="stat-block-num">$1M+</span>
-        <span class="stat-block-label">Revenue launched during implementation in 2026</span>
-      </div>
-      <div class="stat-block">
-        <span class="stat-block-num">+62%</span>
-        <span class="stat-block-label">Revenue per implementation, $13.7K → $22.2K</span>
-      </div>
-      <div class="stat-block">
-        <span class="stat-block-num">29 → 39%</span>
-        <span class="stat-block-label">Customers spending more in the 90 days after implementation</span>
-      </div>
-    </div>
-    <p class="stats-note">60+ implementations a year, mid-market to Fortune 500. Figures from 109 implementations, 2025 vs 2026 completions.</p>
   </div>
 </section>
 
