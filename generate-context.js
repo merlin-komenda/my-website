@@ -44,7 +44,7 @@ function parseRollout(value) {
   return { people: m[1], verticals: m[2] };
 }
 
-// "~20 hours to 8-10 hours" -> { start: '20', end: '8-10' }
+// "~20 hours to 2-4 hours" -> { start: '20', end: '2-4' }
 function parseHourRange(value) {
   const m = value.match(/~?\s*(\d+)\s*hours?\s*to\s*([\d-]+)/i);
   if (!m) throw new Error(`generate-context: could not parse agentSetupTime "${value}"`);
