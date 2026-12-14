@@ -116,8 +116,8 @@ hr.soft { border: 0; border-top: 1px solid var(--line); margin: 10px 0; }
   <div class="wrap">
     <div class="resource-label"><span class="slash" aria-hidden="true">/</span> Why I built it</div>
     <div class="prose">
-      <p>Every tracker I've tried breaks in the same place. Logging takes too many taps, so I skip a meal, then a day, then I stop. The apps that try to fix that add coaching, lessons and notifications on top, which is more stuff between me and the one thing I actually need to do.</p>
-      <p>So I wrote down what I needed before writing any code. Log a weigh-in every morning. Log a meal in a few seconds, by photo or by typing. See how much I have left today. See whether the trend is moving. Everything else was out.</p>
+      <p>Every tracker I've tried breaks in the same place. Logging takes too many taps, so I skip a meal, then a day, then I stop.</p>
+      <p>So I wrote down what I needed before writing any code. Log a weigh-in. Log a meal in seconds. See what's left today and whether the trend is moving. Everything else was out.</p>
     </div>
   </div>
 </section>
@@ -126,13 +126,11 @@ hr.soft { border: 0; border-top: 1px solid var(--line); margin: 10px 0; }
   <div class="wrap">
     <div class="resource-label"><span class="slash" aria-hidden="true">/</span> What it does</div>
     <ul class="feature-list">
-      <li><strong>Morning weigh-in.</strong> If I haven't logged weight today, that's the first thing on screen.</li>
-      <li><strong>Log a meal by photo or text.</strong> Snap it or type "two eggs, toast, coffee with milk." The AI estimates the calories and names its assumptions, like "about 4 oz chicken, no guacamole."</li>
-      <li><strong>Check the estimate.</strong> One confirm screen for both photo and text. I can edit the number, tap ½× or 2× for portions, or save as is. Low confidence gets flagged so I know to look harder.</li>
-      <li><strong>A daily budget that moves.</strong> It starts at my goal and adds back part of what my Apple Watch says I burned.</li>
-      <li><strong>Trends.</strong> Weight with a 7-day average on top, because daily weight swings 1 to 3 lb on water alone. Calories against goal for the last 30 days.</li>
+      <li><strong>Log a meal by photo or text.</strong> The AI estimates the calories and names its assumptions, like "about 4 oz chicken, no guacamole."</li>
+      <li><strong>Check the estimate.</strong> Edit the number, tap ½× or 2×, or save as is. Low confidence gets flagged.</li>
+      <li><strong>A daily budget that moves.</strong> My goal, plus part of what my Apple Watch says I burned.</li>
+      <li><strong>Trends.</strong> Weight on a 7-day average, because daily weight swings 1 to 3 lb on water alone.</li>
       <li><strong>A streak.</strong> A day counts when I log my weight and at least two meals.</li>
-      <li><strong>Small things that keep it fast.</strong> Log again for repeat meals, copy yesterday, search, undo, and an offline queue so a bad signal doesn't lose a meal.</li>
     </ul>
     <div class="shots">
       <figure><img src="/forkcast/today.jpg" width="780" height="2130" loading="lazy" alt="Forkcast's Today screen: calories left for the day, today's meals, the morning weigh-in and the streak."><figcaption>Today</figcaption></figure>
@@ -147,19 +145,14 @@ hr.soft { border: 0; border-top: 1px solid var(--line); margin: 10px 0; }
   <div class="wrap">
     <div class="resource-label"><span class="slash" aria-hidden="true">/</span> How it fits together</div>
     <div class="prose">
-      <p>There's no app store app and no database server. The phone talks to one small script attached to a Google Sheet, and that script talks to everything else.</p>
+      <p>No app store, no database server. The phone talks to one small script attached to a Google Sheet, and that script talks to everything else.</p>
     </div>
     <div class="filter-block">
-      <div class="filter-row"><span class="filter-row-arrow">→</span><span><strong>Phone web page.</strong> Saved to the home screen. Sends a passphrase with every request.</span></div>
-      <div class="filter-row"><span class="filter-row-arrow">→</span><span><strong>iPhone Shortcut.</strong> Sends Apple Health active calories once a day.</span></div>
+      <div class="filter-row"><span class="filter-row-arrow">→</span><span><strong>Phone web page and an iPhone Shortcut.</strong> Meals and weigh-ins from the page, Apple Health active calories from the Shortcut.</span></div>
       <hr class="soft">
-      <div class="filter-row"><span class="filter-row-arrow">→</span><span><strong>Apps Script web app.</strong> Serves the page, checks the passphrase, holds the AI key, caps AI calls per day.</span></div>
+      <div class="filter-row"><span class="filter-row-arrow">→</span><span><strong>Apps Script web app.</strong> Serves the page, checks the passphrase, holds the AI key.</span></div>
       <hr class="soft">
-      <div class="filter-row"><span class="filter-row-arrow">→</span><span><strong>Google Sheet.</strong> Weight, Food and Settings tabs. The AI's guess sits next to my number on every meal.</span></div>
-      <div class="filter-row"><span class="filter-row-arrow">→</span><span><strong>A vision model.</strong> Estimates calories from a photo or a sentence.</span></div>
-    </div>
-    <div class="prose">
-      <p>The phone never holds a key. The AI key, the passphrase and the Shortcut's token all live inside the script's private settings, never in the page, the code or the Sheet. Photos go to the model and get dropped. Nothing image-related is stored.</p>
+      <div class="filter-row"><span class="filter-row-arrow">→</span><span><strong>Google Sheet and a vision model.</strong> The Sheet stores everything. The model estimates calories. Photos get dropped.</span></div>
     </div>
   </div>
 </section>
@@ -172,31 +165,31 @@ hr.soft { border: 0; border-top: 1px solid var(--line); margin: 10px 0; }
     </div>
     <div class="card">
       <div class="card-eyebrow">AI guesses, I confirm.</div>
-      <p>The obvious version is fully automatic: snap a photo, calories saved. I didn't build that. Photo estimates are rough, and if the number goes straight into the log, I stop trusting the log. So every estimate lands on one confirm screen where I can fix it in a tap. The model is a fast first draft. The confirm screen is the accuracy control.</p>
+      <p>The obvious version is fully automatic. I didn't build that. If a rough estimate goes straight into the log, I stop trusting the log. The model is a fast first draft. The confirm screen is the accuracy control.</p>
     </div>
     <div class="card">
       <div class="card-eyebrow">Google Sheets is the only database.</div>
-      <p>No database to run, no admin screen to build. If something's wrong, I open the Sheet and fix the cell. The tradeoff is real: Sheets isn't built for queries or concurrent writes, and it will get slow after a few years of rows. For one person logging a few rows a day, that's a problem for much later, and I'd rather have a store I can read with my own eyes now.</p>
+      <p>If something's wrong, I open the Sheet and fix the cell. It will get slow after a few years of rows, but for one person that's a much later problem, and I'd rather have a store I can read with my own eyes.</p>
     </div>
     <div class="card">
       <div class="card-eyebrow">No backend.</div>
-      <p>One Apps Script project, attached to the Sheet, serves the phone page and does the server work. It holds the AI key, so the phone never talks to the AI directly. Free to run, nothing to deploy but a push from GitHub. What I gave up: Apps Script can be slow to wake up, it has daily quotas, and I'm tied to Google. I added an offline queue partly because of that, so a slow request never eats a meal.</p>
+      <p>One Apps Script serves the page and holds the AI key, so the phone never touches it. Free, and it deploys with a push. What I gave up: slow wake-ups, daily quotas, and being tied to Google. So I added an offline queue.</p>
     </div>
     <div class="card">
       <div class="card-eyebrow">A passphrase is the only lock.</div>
-      <p>The page has to sit at a public URL, because my phone and an iPhone Shortcut both need to reach it. So the server rejects anything without the passphrase, and my phone fills it in for me. That's not real authentication, and I'm not pretending it is. It's one user, and the worst case is capped twice over: a monthly spend limit on the AI key and a daily limit on AI calls inside the app.</p>
+      <p>The page has to sit at a public URL so my phone and a Shortcut can reach it. That's not real authentication, and I'm not pretending it is. The worst case is capped twice: a monthly spend limit and a daily limit on AI calls.</p>
     </div>
     <div class="card">
       <div class="card-eyebrow">Exercise earns back 30%, not 100%.</div>
-      <p>An iPhone Shortcut sends my Apple Watch active calories to the app each day, and 30% of that gets added to my budget. Most trackers add back all of it. I don't trust watch burn estimates that much, and adding back all of it makes it easy to eat away a workout. 30% is a deliberate hedge, and it's a guess I'll revisit once I have data.</p>
+      <p>Most trackers add back every calorie your watch claims. I don't trust watch math that much, and it makes it easy to eat away a workout. 30% is a hedge I'll revisit once I have data.</p>
     </div>
     <div class="card">
       <div class="card-eyebrow">Fix the AI's bias with data, not a hunch.</div>
-      <p>Photo estimates tend to run low, because oil, butter and sauce are hard to see. The tempting move is to bump every photo estimate by some percentage. I didn't. The app keeps the AI's original number and my confirmed number side by side, every time. After a few weeks of real use, the gap between them tells me my actual bias, and that becomes the correction. Measure first, then correct.</p>
+      <p>Photo estimates tend to run low, because oil and butter are hard to see. Instead of guessing a bump, the app keeps the AI's number next to mine every time. A few weeks of that gap becomes the correction.</p>
     </div>
     <div class="card">
       <div class="card-eyebrow">I said no streaks. Then I built one.</div>
-      <p>Streaks were explicitly out in my first spec. I changed my mind because the hardest part of tracking isn't accuracy, it's showing up. But I set the rules so the streak can't be gamed. A day counts only with a weigh-in plus at least two meals. The automatic exercise sync doesn't count, because passive data shouldn't earn credit. A week in a row earns one freeze, and I can only bank one. And next to the streak there's a plain count of days logged in the last 30, so one missed day doesn't erase the story.</p>
+      <p>The hardest part of tracking isn't accuracy, it's showing up. So I added a streak with rules that can't be gamed: a weigh-in plus two meals, no credit for the watch sync, one freeze a week, and a plain 30-day count beside it so one miss doesn't erase the story.</p>
     </div>
   </div>
 </section>
@@ -205,8 +198,8 @@ hr.soft { border: 0; border-top: 1px solid var(--line); margin: 10px 0; }
   <div class="wrap">
     <div class="resource-label"><span class="slash" aria-hidden="true">/</span> How I built it with AI</div>
     <div class="prose">
-      <p>I'm not a software engineer, and I didn't try to become one for this. I wrote a spec first, with an AI assistant, before any code existed: what's in, what's out, what the data looks like, how it stays secure. Then I handed the build to an AI coding agent one step at a time, boring parts first. Sheet and server, then weight, then text logging, then photos. Each step had to work on my phone before the next one started.</p>
-      <p>My job was the decisions on this page, plus testing everything on a real phone. The AI's job was turning those decisions into working code. Where it broke was where the real world showed up. iOS quietly blocks Shortcuts from sending Health data off the phone, and nothing in the error says why. The fix was grouping the samples by day and rounding the number before sending it. No amount of good code planning would have found that. Using it did.</p>
+      <p>I'm not a software engineer. I wrote a spec first with an AI assistant, then handed the build to an AI coding agent one step at a time, boring parts first. Each step had to work on my phone before the next one started.</p>
+      <p>My job was the decisions on this page. Where it broke was where the real world showed up: iOS quietly blocks Shortcuts from sending Health data, and the error doesn't say why. Planning didn't find that. Using it did.</p>
     </div>
   </div>
 </section>
@@ -215,12 +208,11 @@ hr.soft { border: 0; border-top: 1px solid var(--line); margin: 10px 0; }
   <div class="wrap">
     <div class="resource-label"><span class="slash" aria-hidden="true">/</span> Results</div>
     <div class="prose">
-      <p>Not yet. I start using Forkcast every day in January 2027, and I'll fill this in after the first 30 days. Here's what I'll report, decided now so I can't cherry-pick later:</p>
+      <p>Not yet. I start using Forkcast every day in January 2027. After 30 days I'll report these, decided now so I can't cherry-pick later:</p>
     </div>
     <ul class="exercise-list">
-      <li><span class="arr">→</span><span>Days logged out of the first 30, and the longest streak</span></li>
-      <li><span class="arr">→</span><span>Photo bias: how far off the AI's photo estimates were on average, and what correction I set</span></li>
-      <li><span class="arr">→</span><span>How often I edited an estimate at all</span></li>
+      <li><span class="arr">→</span><span>Days logged out of 30, and the longest streak</span></li>
+      <li><span class="arr">→</span><span>How far off the AI's photo estimates ran, and the correction I set</span></li>
       <li><span class="arr">→</span><span>What I changed after using it, and what I'd cut</span></li>
     </ul>
   </div>
@@ -228,8 +220,8 @@ hr.soft { border: 0; border-top: 1px solid var(--line); margin: 10px 0; }
 
 <section class="section">
   <div class="wrap">
-    <p class="closing-text">Forkcast is a small project, but it's the kind of work I care about most right now: deciding where AI should do the work, where a person should stay in the loop, and building the system around that line.</p>
-    <p class="closing-text">If you're thinking about the same questions inside a team or a company, I'd like to hear how you're approaching it. Forkcast isn't open for public use. If you're technical and want to run your own copy, reach out and I'll send you the clone kit.</p>
+    <p class="closing-text">It's a small project, but it's the work I care about most right now: deciding where AI should do the work, where a person should stay in the loop, and building around that line.</p>
+    <p class="closing-text">If you're thinking about the same questions, I'd like to hear how you're approaching them. Forkcast isn't open for public use, but if you're technical and want your own copy, reach out and I'll send you the clone kit.</p>
     <div class="closing-links">
       <a class="btn primary" href="/#contact">Let's connect</a>
       <a class="btn" href="https://www.linkedin.com/in/merlin-komenda/" target="_blank" rel="noopener noreferrer">Connect on LinkedIn</a>
