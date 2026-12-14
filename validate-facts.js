@@ -9,7 +9,8 @@
  *
  * Scanned surfaces (published copy):
  *   index.html, experience/index.html, how-i-work/index.html,
- *   propel26/index.html, givebutter/index.html, context.js
+ *   propel26/index.html, givebutter/index.html, forkcast/index.html,
+ *   context.js
  *
  * Explicitly NOT scanned:
  *   layout-reference.html      — marked "not for deployment", excluded via .vercelignore
@@ -37,6 +38,7 @@ const SURFACES = [
   'how-i-work/index.html',
   'propel26/index.html',
   'givebutter/index.html',
+  'forkcast/index.html',
   'context.js',
 ];
 

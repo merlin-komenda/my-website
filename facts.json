@@ -154,6 +154,17 @@
     }
   },
 
+  "personalProjects": {
+    "note": "Not read by validate-facts.js (collectFactLeaves walks identity, metrics and automationCoverage only). Recorded here so /forkcast/ claims have a source of truth.",
+    "forkcast": {
+      "built": { "value": "Nov 2026", "detail": "Spec written 26 Nov 2026; streak feature added Dec 2026." },
+      "dailyUseStart": { "value": "January 2027", "detail": "Merlin starts daily use on 1 Jan 2027. Results section stays a placeholder until 30 days of data exist." },
+      "activeCalorieAddBack": { "value": "30%", "detail": "Share of Apple Health active calories added back to the daily budget." },
+      "streakRule": { "value": "Weigh-in plus at least two meals", "detail": "Health sync does not count. One freeze earned per 7 days in a row, bank max 1. Shown beside a days-logged-in-last-30 count." },
+      "screenshots": { "value": "sample data", "detail": "forkcast/*.jpg show sample data, captioned on the page. Goal card cropped out of today.jpg." }
+    }
+  },
+
   "retiredStrings": [
     { "type": "literal", "pattern": "4/7", "reason": "retired automation-coverage fraction" },
     { "type": "literal", "pattern": "4 of 7", "reason": "retired automation-coverage fraction" },
