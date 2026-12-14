@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script type="text/javascript">
+  (function(c,l,a,r,i,t,y){
+    c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+    t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+    y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+  })(window, document, "clarity", "script", "vyrgo4rvfs");
+</script>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Forkcast: a food tracker built with AI · Merlin Komenda</title>
+<meta name="description" content="Forkcast is a phone-first food and weight tracker Merlin Komenda built with AI. Google Sheets as the database, AI that guesses and a person who confirms, and the tradeoffs behind it." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..750&family=Big+Shoulders+Display:wght@700..900&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="/favicon.png?v=3">
+<link rel="apple-touch-icon" href="/favicon.png?v=3">
+<meta name="theme-color" content="#E4E5E7">
+
+<link rel="canonical" href="https://merlin-komenda.com/forkcast/" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://merlin-komenda.com/forkcast/" />
+<meta property="og:title" content="Forkcast: a food tracker built with AI · Merlin Komenda" />
+<meta property="og:description" content="A phone-first food tracker built with AI, where the AI guesses and I decide." />
+<meta property="og:image" content="https://merlin-komenda.com/headshot.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Forkcast: a food tracker built with AI · Merlin Komenda" />
+<meta name="twitter:description" content="A phone-first food tracker built with AI, where the AI guesses and I decide." />
+<meta name="twitter:image" content="https://merlin-komenda.com/headshot.jpg" />
+
+<link rel="stylesheet" href="/site.css">
+<style id="page-css">
+/* Forkcast: plain-voice case study. Propel26's ledger look (ruled cards, slash labels)
+   with long-form prose blocks and a strip of phone screenshots. */
+.page-header h1 { font-family: var(--font-display); text-transform: uppercase; font-size: clamp(56px, 9vw, 128px); font-weight: 900; line-height: .88; letter-spacing: -.005em; }
+
+.section { padding: var(--space-open) 0; border-top: 1px solid var(--line); }
+.page-header + .section { border-top: 0; }
+.section:last-of-type { padding: var(--space-tight) 0; }
+.section .resource-label { margin: 0 0 clamp(18px, 2.6vw, 28px); }
+
+.prose p { font-size: 18px; line-height: 1.65; color: var(--ink); margin: 0 0 16px; max-width: 64ch; }
+.prose p:last-child { margin-bottom: 0; }
+.prose + .filter-block, .prose + .card { margin-top: clamp(22px, 3vw, 32px); }
+.filter-block + .prose { margin-top: clamp(22px, 3vw, 32px); }
+
+.feature-list { list-style: none; padding: 0; margin: 0; max-width: 68ch; }
+.feature-list li { padding: 12px 0; border-top: 1px solid var(--line); color: var(--muted); }
+.feature-list li:last-child { border-bottom: 1px solid var(--line); }
+.feature-list strong { color: var(--ink); }
+
+.shots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 2.4vw, 32px); margin: clamp(32px, 4.5vw, 52px) 0 0; align-items: start; }
+.shots figure { margin: 0; }
+.shots img { display: block; width: 100%; height: auto; border-radius: 22px; border: 1px solid var(--ink); background: #0e1210; }
+.shots figcaption { margin-top: 10px; font-size: 14px; font-weight: 600; color: var(--muted); }
+.shots-note { margin: 16px 0 0; font-size: 15px; color: var(--muted); }
+@media (max-width: 760px) {
+  .shots { grid-template-columns: repeat(3, 72%); overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; }
+  .shots figure { scroll-snap-align: start; }
+}
+
+.filter-block { padding: clamp(18px, 2.6vw, 28px); border: 1px solid var(--ink); max-width: 820px; }
+.filter-row { display: flex; gap: 10px; align-items: flex-start; padding: 6px 0; color: var(--muted); }
+.filter-row strong { color: var(--ink); }
+.filter-row-arrow { color: var(--accent-text); font-weight: 700; flex-shrink: 0; }
+hr.soft { border: 0; border-top: 1px solid var(--line); margin: 10px 0; }
+
+.card { padding: 22px 0 28px; border-top: 1px solid var(--ink); }
+.card:last-child { border-bottom: 1px solid var(--line); }
+.card-eyebrow { font-size: clamp(20px, 2vw, 24px); font-weight: 700; font-stretch: 90%; letter-spacing: -.01em; line-height: 1.2; margin: 0 0 12px; max-width: 40ch; }
+.card p { color: var(--muted); margin: 0; max-width: 64ch; }
+
+.exercise-list { list-style: none; padding: 0; margin: 18px 0 0; display: flex; flex-direction: column; gap: 8px; }
+.exercise-list li { display: flex; gap: 10px; align-items: flex-start; color: var(--muted); max-width: 64ch; }
+.exercise-list .arr { color: var(--accent-text); font-weight: 700; flex-shrink: 0; }
+
+.closing-text { font-size: 18px; line-height: 1.65; color: var(--muted); max-width: 60ch; margin: 0 0 18px; }
+.closing-text:first-child { color: var(--ink); font-size: clamp(22px, 2.4vw, 30px); font-weight: 650; font-stretch: 88%; line-height: 1.2; letter-spacing: -.015em; max-width: 34ch; }
+.closing-links { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 28px; }
+</style>
+</head>
+<body>
+
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="/" class="nav-brand">Merlin <em>Komenda</em></a>
+    <div class="nav-links">
+      <a href="/experience/">Experience</a>
+      <a href="/how-i-work/">How I work</a>
+      <a href="/#contact" class="nav-cta">Get in touch</a>
+    </div>
+    <button class="nav-menu-btn" id="menuBtn" aria-expanded="false">Menu</button>
+  </div>
+  <div class="nav-mobile" id="mobileMenu">
+    <a href="/experience/">Experience</a>
+    <a href="/how-i-work/">How I work</a>
+    <a href="/#contact" class="nav-cta">Get in touch</a>
+  </div>
+</nav>
+
+<main id="page">
+
+<div class="page-header">
+  <div class="wrap">
+    <p class="page-header-label"><span class="slash" aria-hidden="true">/</span> Side project · Nov 2026</p>
+    <h1>Forkcast</h1>
+    <p class="sub"><strong>A food and weight tracker I built for exactly one person. Me.</strong> It runs on my phone, stores everything in a Google Sheet, and uses AI to guess the calories in a photo of my lunch. I check the guess before it counts. That last part is the whole design.</p>
+  </div>
+</div>
+
+<section class="section">
+  <div class="wrap">
+    <div class="resource-label"><span class="slash" aria-hidden="true">/</span> Why I built it</div>
+    <div class="prose">
+      <p>Every tracker I've tried breaks in the same place. Logging takes too many taps, so I skip a meal, then a day, then I stop.</p>
+      <p>So I wrote down what I needed before writing any code. Log a weigh-in. Log a meal in seconds. See what's left today and whether the trend is moving. Everything else was out.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="resource-label"><span class="slash" aria-hidden="true">/</span> What it does</div>
+    <ul class="feature-list">
+      <li><strong>Log a meal by photo or text.</strong> The AI estimates the calories and names its assumptions, like "about 4 oz chicken, no guacamole."</li>
+      <li><strong>Check the estimate.</strong> Edit the number, tap ½× or 2×, or save as is. Low confidence gets flagged.</li>
+      <li><strong>A daily budget that moves.</strong> My goal, plus part of what my Apple Watch says I burned.</li>
+      <li><strong>Trends.</strong> Weight on a 7-day average, because daily weight swings 1 to 3 lb on water alone.</li>
+      <li><strong>A streak.</strong> A day counts when I log my weight and at least two meals.</li>
+    </ul>
+    <div class="shots">
+      <figure><img src="/forkcast/today.jpg" width="780" height="2130" loading="lazy" alt="Forkcast's Today screen: calories left for the day, today's meals, the morning weigh-in and the streak."><figcaption>Today</figcaption></figure>
+      <figure><img src="/forkcast/confirm.jpg" width="780" height="1688" loading="lazy" alt="The confirm screen: the AI's description and calorie estimate, portion buttons, its confidence and assumptions, and Save."><figcaption>Check the estimate</figcaption></figure>
+      <figure><img src="/forkcast/trends.jpg" width="780" height="1640" loading="lazy" alt="The Trends screen: weight with a 7-day average line, and daily calories against goal."><figcaption>Trends</figcaption></figure>
+    </div>
+    <p class="shots-note">Shown with sample data. Real numbers start in January 2027.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="resource-label"><span class="slash" aria-hidden="true">/</span> How it fits together</div>
+    <div class="prose">
+      <p>No app store, no database server. The phone talks to one small script attached to a Google Sheet, and that script talks to everything else.</p>
+    </div>
+    <div class="filter-block">
+      <div class="filter-row"><span class="filter-row-arrow">→</span><span><strong>Phone web page and an iPhone Shortcut.</strong> Meals and weigh-ins from the page, Apple Health active calories from the Shortcut.</span></div>
+      <hr class="soft">
+      <div class="filter-row"><span class="filter-row-arrow">→</span><span><strong>Apps Script web app.</strong> Serves the page, checks the passphrase, holds the AI key.</span></div>
+      <hr class="soft">
+      <div class="filter-row"><span class="filter-row-arrow">→</span><span><strong>Google Sheet and a vision model.</strong> The Sheet stores everything. The model estimates calories. Photos get dropped.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="resource-label"><span class="slash" aria-hidden="true">/</span> The decisions that shaped it</div>
+    <div class="prose">
+      <p>Most of the work wasn't code. It was deciding what the system should do, what I should do, and what it should refuse to guess.</p>
+    </div>
+    <div class="card">
+      <div class="card-eyebrow">AI guesses, I confirm.</div>
+      <p>The obvious version is fully automatic. I didn't build that. If a rough estimate goes straight into the log, I stop trusting the log. The model is a fast first draft. The confirm screen is the accuracy control.</p>
+    </div>
+    <div class="card">
+      <div class="card-eyebrow">Google Sheets is the only database.</div>
+      <p>If something's wrong, I open the Sheet and fix the cell. It will get slow after a few years of rows, but for one person that's a much later problem, and I'd rather have a store I can read with my own eyes.</p>
+    </div>
+    <div class="card">
+      <div class="card-eyebrow">No backend.</div>
+      <p>One Apps Script serves the page and holds the AI key, so the phone never touches it. Free, and it deploys with a push. What I gave up: slow wake-ups, daily quotas, and being tied to Google. So I added an offline queue.</p>
+    </div>
+    <div class="card">
+      <div class="card-eyebrow">A passphrase is the only lock.</div>
+      <p>The page has to sit at a public URL so my phone and a Shortcut can reach it. That's not real authentication, and I'm not pretending it is. The worst case is capped twice: a monthly spend limit and a daily limit on AI calls.</p>
+    </div>
+    <div class="card">
+      <div class="card-eyebrow">Exercise earns back 30%, not 100%.</div>
+      <p>Most trackers add back every calorie your watch claims. I don't trust watch math that much, and it makes it easy to eat away a workout. 30% is a hedge I'll revisit once I have data.</p>
+    </div>
+    <div class="card">
+      <div class="card-eyebrow">Fix the AI's bias with data, not a hunch.</div>
+      <p>Photo estimates tend to run low, because oil and butter are hard to see. Instead of guessing a bump, the app keeps the AI's number next to mine every time. A few weeks of that gap becomes the correction.</p>
+    </div>
+    <div class="card">
+      <div class="card-eyebrow">I said no streaks. Then I built one.</div>
+      <p>The hardest part of tracking isn't accuracy, it's showing up. So I added a streak with rules that can't be gamed: a weigh-in plus two meals, no credit for the watch sync, one freeze a week, and a plain 30-day count beside it so one miss doesn't erase the story.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="resource-label"><span class="slash" aria-hidden="true">/</span> How I built it with AI</div>
+    <div class="prose">
+      <p>I'm not a software engineer. I wrote a spec first with an AI assistant, then handed the build to an AI coding agent one step at a time, boring parts first. Each step had to work on my phone before the next one started.</p>
+      <p>My job was the decisions on this page. Where it broke was where the real world showed up: iOS quietly blocks Shortcuts from sending Health data, and the error doesn't say why. Planning didn't find that. Using it did.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="resource-label"><span class="slash" aria-hidden="true">/</span> Results</div>
+    <div class="prose">
+      <p>Not yet. I start using Forkcast every day in January 2027. After 30 days I'll report these, decided now so I can't cherry-pick later:</p>
+    </div>
+    <ul class="exercise-list">
+      <li><span class="arr">→</span><span>Days logged out of 30, and the longest streak</span></li>
+      <li><span class="arr">→</span><span>How far off the AI's photo estimates ran, and the correction I set</span></li>
+      <li><span class="arr">→</span><span>What I changed after using it, and what I'd cut</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <p class="closing-text">It's a small project, but it's the work I care about most right now: deciding where AI should do the work, where a person should stay in the loop, and building around that line.</p>
+    <p class="closing-text">If you're thinking about the same questions, I'd like to hear how you're approaching them. Forkcast isn't open for public use, but if you're technical and want your own copy, reach out and I'll send you the clone kit.</p>
+    <div class="closing-links">
+      <a class="btn primary" href="/#contact">Let's connect</a>
+      <a class="btn" href="https://www.linkedin.com/in/merlin-komenda/" target="_blank" rel="noopener noreferrer">Connect on LinkedIn</a>
+      <a class="btn" href="/">&#8592; Back to merlin-komenda.com</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+
+<footer>
+  <div class="footer-main">
+    <div class="footer-main-inner">
+      <div>
+        <p class="footer-brand-name">Merlin <em>Komenda</em></p>
+        <p class="footer-tagline">Rigorous by design. <strong>Joyful by default.</strong></p>
+        <div class="footer-icons">
+          <a class="footer-icon" href="https://www.linkedin.com/in/merlin-komenda/" target="_blank" rel="noopener" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+          </a>
+          <a class="footer-icon" href="mailto:merlin.komenda@gmail.com" aria-label="Email">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4.5" width="20" height="15" rx="2"/><path d="M3 6l9 7 9-7"/></svg>
+          </a>
+          <a class="footer-icon" href="/resume.pdf" target="_blank" rel="noopener" aria-label="Resume">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/></svg>
+          </a>
+        </div>
+      </div>
+      <div>
+        <p class="footer-col-title">Site</p>
+        <ul class="footer-col-links">
+          <li><a href="/">Home</a></li>
+          <li><a href="/experience/">Experience</a></li>
+          <li><a href="/how-i-work/">How I work</a></li>
+          <li><a href="/#contact">Get in touch</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer-col-title">Elsewhere</p>
+        <ul class="footer-col-links">
+          <li><a href="https://www.linkedin.com/in/merlin-komenda/" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a href="/resume.pdf" target="_blank" rel="noopener">Resume</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-bottom-inner">
+      <span class="footer-copy">&copy; 2026 Merlin Komenda</span>
+      <button type="button" class="footer-back-top" id="backTopBtn">
+        Back to top
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+      </button>
+    </div>
+  </div>
+</footer>
+
+<button id="cpBtn">Ask Merlin</button>
+<div id="cpPane" role="dialog" aria-label="Ask Merlin">
+  <div class="cp-header-l">
+    <div><p class="cp-title">Ask Merlin</p><p class="cp-sub">Usually instant</p></div>
+    <button class="cp-close-btn" id="cpClose" aria-label="Close">&times;</button>
+  </div>
+  <div id="cpMessages"></div>
+  <div id="cpSuggested"></div>
+  <div class="cp-input-row">
+    <textarea class="cp-input" id="cpInput" placeholder="Ask anything..." rows="1"></textarea>
+    <button class="cp-send" id="cpSend"><svg viewBox="0 0 24 24" fill="none"><path d="M22 2L11 13" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M22 2L15 22L11 13L2 9L22 2Z" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  </div>
+  <div class="cp-footer-l"><a href="mailto:merlin.komenda@gmail.com">merlin.komenda@gmail.com</a></div>
+</div>
+
+<script src="/context.js"></script>
+
+
+<script>
+(function(){
+  const btn=document.getElementById('menuBtn'),menu=document.getElementById('mobileMenu');
+  btn.addEventListener('click',()=>{const o=menu.classList.toggle('open');btn.setAttribute('aria-expanded',String(o));});
+  menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>menu.classList.remove('open')));
+  window.addEventListener('keydown',e=>{if(e.key==='Escape')menu.classList.remove('open');});
+})();
+(function(){
+  const backTop=document.getElementById('backTopBtn');
+  if(backTop)backTop.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+})();
+(function(){
+  const btn=document.getElementById('cpBtn'),pane=document.getElementById('cpPane'),msgs=document.getElementById('cpMessages'),input=document.getElementById('cpInput'),sendBtn=document.getElementById('cpSend'),closeBtn=document.getElementById('cpClose'),suggestedEl=document.getElementById('cpSuggested');
+  const SUGGESTED=['What is Forkcast?','How does Merlin build with AI?','How do I reach him?'];
+  let cpHistory=[],loading=false,opened=false;
+  function openPane(){pane.style.display='flex';if(!opened){opened=true;init();}input.focus();}
+  function closePane(){pane.style.display='none';}
+  btn.addEventListener('click',()=>pane.style.display==='flex'?closePane():openPane());
+  closeBtn.addEventListener('click',closePane);
+  window.addEventListener('keydown',e=>{if(e.key==='Escape')closePane();});
+  function init(){addMsg('assistant',"Hi! Happy to answer questions about Forkcast, how Merlin builds with AI, or his work. What's on your mind?");renderSuggested();}
+  function renderSuggested(){suggestedEl.innerHTML='';SUGGESTED.forEach(q=>{const b=document.createElement('button');b.className='cp-sq';b.textContent=q;b.addEventListener('click',()=>{suggestedEl.innerHTML='';send(q);});suggestedEl.appendChild(b);});}
+  function addMsg(role,text){const w=document.createElement('div');w.className='cm '+role;const av=document.createElement('div');av.className='cm-av';av.textContent=role==='user'?'You':'MK';const b=document.createElement('div');b.className='cm-bubble';b.textContent=text;w.appendChild(av);w.appendChild(b);msgs.appendChild(w);msgs.scrollTop=msgs.scrollHeight;}
+  function addTyping(){const w=document.createElement('div');w.className='cm assistant';w.id='cpTyping';const av=document.createElement('div');av.className='cm-av';av.textContent='MK';const t=document.createElement('div');t.className='cp-typing';t.innerHTML='<span></span><span></span><span></span>';w.appendChild(av);w.appendChild(t);msgs.appendChild(w);msgs.scrollTop=msgs.scrollHeight;}
+  async function send(text){
+    if(!text.trim()||loading)return;
+    suggestedEl.innerHTML='';addMsg('user',text);cpHistory.push({role:'user',content:text});addTyping();
+    loading=true;sendBtn.disabled=true;
+    try{
+      const res=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'claude-haiku-4-5-20251001',max_tokens:1000,system:CP_SYSTEM,messages:cpHistory})});
+      const data=await res.json();document.getElementById('cpTyping')?.remove();
+      const reply=data?.content?.[0]?.text||"That's one for Merlin directly — merlin.komenda@gmail.com.";
+      cpHistory.push({role:'assistant',content:reply});addMsg('assistant',reply);
+    }catch(e){document.getElementById('cpTyping')?.remove();addMsg('assistant',"That's one for Merlin directly — merlin.komenda@gmail.com.");}
+    loading=false;sendBtn.disabled=false;
+  }
+  sendBtn.addEventListener('click',()=>{const t=input.value;input.value='';input.style.height='auto';send(t);});
+  input.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();const t=input.value;input.value='';input.style.height='auto';send(t);}});
+  input.addEventListener('input',()=>{input.style.height='auto';input.style.height=Math.min(input.scrollHeight,100)+'px';});
+})();
+</script>
+<script src="/nav.js" defer></script>
+
+</body>
+</html>
